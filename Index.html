@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Toggle Navigation Menu Bar</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+  </head>
+
+  <body>
+    <div class="navbar">
+      <button id="menuBtn">
+        <i id="icon" class="fa-solid fa-bars"></i>
+      </button>
+
+      <ul id="menu" class="hidden">
+        <li>
+          <a href="#"><i class="fa-solid fa-house"></i> Home</a>
+        </li>
+        <li>
+          <a href="#"><i class="fa-regular fa-image"></i> Gallery</a>
+        </li>
+        <li>
+          <a href="#"><i class="fa-solid fa-blog"></i> Blog</a>
+        </li>
+        <li>
+          <a href="#"><i class="fa-solid fa-user"></i> About</a>
+        </li>
+        <li>
+          <a href="#"><i class="fa-solid fa-envelope"></i> Contact</a>
+        </li>
+      </ul>
+    </div>
+  </body>
+  <script>
+    const btn = document.getElementById("menuBtn");
+    const menu = document.getElementById("menu");
+    const icon = document.getElementById("icon");
+    // fa-xmark
+    btn.onclick = () => {
+      menu.classList.toggle("show");
+      console.log(icon);
+
+      if (icon.classList[1] == "fa-bars") {
+        icon.classList.remove("fa-bars");
+        icon.classList.add("fa-xmark");
+        console.log("True:" + icon);
+      } else {
+        console.log("false:" + icon);
+        icon.classList.remove("fa-xmark");
+        icon.classList.add("fa-bars");
+      }
+    };
+  </script>
+</html>
